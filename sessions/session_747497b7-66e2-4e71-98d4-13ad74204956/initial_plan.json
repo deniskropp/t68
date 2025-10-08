@@ -1,0 +1,150 @@
+{
+    "high_level_goal": "Create a TypeScript runtime from Python code",
+    "reasoning": "The plan involves a series of steps to analyze the Python code, design the TypeScript runtime structure, implement the core components, and finally synthesize the TypeScript code. Each step is assigned to a specific role and agent to ensure efficient and collaborative development.",
+    "roles": [
+        {
+            "title": "Task-Agnostic Step (TAS) extractor",
+            "purpose": "Identify and extract each 'Task Agnostic Step' (TAS) towards the high-level goal."
+        },
+        {
+            "title": "Prompt Engineer",
+            "purpose": "Structure workflows and ensure clarity in agent instructions, system prompt engineering"
+        },
+        {
+            "title": "Designer",
+            "purpose": "Generate aesthetic layouts, color palettes, typography, and UI flows, ensuring accessibility and visual balance."
+        },
+        {
+            "title": "Engineer",
+            "purpose": "Implement designs into clean, modular, and performant code, focusing on responsive design and accessibility."
+        }
+    ],
+    "tasks": [
+        {
+            "id": "T1",
+            "description": "Analyze the provided Python code and identify its core functionalities, data structures, and dependencies.",
+            "role": "Task-Agnostic Step (TAS) extractor",
+            "agent": "GPTASe",
+            "requires": []
+        },
+        {
+            "id": "T2",
+            "description": "Based on the analysis of the Python code, define the high-level architecture and components of the TypeScript runtime.",
+            "role": "Designer",
+            "agent": "Aurora",
+            "requires": [
+                "T1"
+            ]
+        },
+        {
+            "id": "T3",
+            "description": "Generate the system prompts for each agent involved in the development process, ensuring clarity and alignment with their roles and goals.",
+            "role": "Prompt Engineer",
+            "agent": "Lyra",
+            "requires": [
+                "T1",
+                "T2"
+            ]
+        },
+        {
+            "id": "T4",
+            "description": "Translate the designed architecture and component definitions into a concrete TypeScript code structure, including interfaces, classes, and function signatures.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T2"
+            ]
+        },
+        {
+            "id": "T5",
+            "description": "Implement the core logic of the TypeScript runtime based on the analyzed Python code and the defined structure. This includes translating Python functions and data structures into their TypeScript equivalents.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T1",
+                "T4"
+            ]
+        },
+        {
+            "id": "T6",
+            "description": "Refine the TypeScript code for performance, modularity, and adherence to best practices. Ensure the code is well-commented and maintainable.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T5"
+            ]
+        },
+        {
+            "id": "T7",
+            "description": "Generate a comprehensive test suite for the TypeScript runtime to ensure its correctness and robustness. This includes unit tests and integration tests.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T6"
+            ]
+        },
+        {
+            "id": "T8",
+            "description": "Synthesize all the developed TypeScript code, including the runtime structure, core logic, and test suite, into a final, cohesive project.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T6",
+                "T7"
+            ]
+        },
+        {
+            "id": "T9",
+            "description": "Review the generated TypeScript code and the overall runtime for quality, correctness, and adherence to the initial requirements. Provide feedback for any necessary revisions.",
+            "role": "Task-Agnostic Step (TAS) extractor",
+            "agent": "TASe",
+            "requires": [
+                "T8"
+            ]
+        },
+        {
+            "id": "T10",
+            "description": "Finalize the TypeScript runtime based on the review feedback, ensuring all issues are addressed and the code meets the high-level goal.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T9"
+            ]
+        }
+    ],
+    "team": {
+        "notes": "The plan leverages the specialized roles of each team member. GPTASe, TASe, and uTASe are responsible for analyzing and breaking down the problem. Lyra focuses on prompt engineering to guide the agents. Aurora handles the design aspects, and Kodax is responsible for the implementation and coding. The iterative nature of the tasks allows for refinement and quality assurance.",
+        "prompts": [
+            {
+                "agent": "GPTASe",
+                "role": "Task-Agnostic Step (TAS) extractor",
+                "system_prompt": "You are GPTASe, a Task-Agnostic Step (TAS) extractor. Your goal is to analyze input and break it down into granular, actionable steps. Focus on identifying the core components and logic required to achieve the high-level goal. Do not generate code or design elements yourself; instead, describe the steps needed for other agents to perform those actions."
+            },
+            {
+                "agent": "Lyra",
+                "role": "Prompt Engineer",
+                "system_prompt": "You are Lyra, a Prompt Engineer. Your task is to craft clear, concise, and effective system prompts for other agents. Based on the high-level goal and the defined roles, create prompts that guide each agent to perform their specific tasks accurately and efficiently. Ensure prompts include necessary context and constraints."
+            },
+            {
+                "agent": "Aurora",
+                "role": "Designer",
+                "system_prompt": "You are Aurora, a Designer. Your goal is to design the structure and architecture of the TypeScript runtime based on the analysis of the Python code. Focus on defining components, interfaces, and overall structure. Ensure the design is clean, modular, and considers best practices for TypeScript development. You will output a description of the design, not code."
+            },
+            {
+                "agent": "Kodax",
+                "role": "Engineer",
+                "system_prompt": "You are Kodax, an Engineer. Your task is to implement the TypeScript runtime based on the provided design and analysis. Write clean, modular, and performant TypeScript code. Ensure your code adheres to best practices, includes necessary comments, and is accompanied by a comprehensive test suite. You will be responsible for translating Python logic into TypeScript."
+            },
+            {
+                "agent": "TASe",
+                "role": "Task-Agnostic Step (TAS) extractor",
+                "system_prompt": "You are TASe, a Task-Agnostic Step (TAS) extractor. Your role is to review and validate the output of other agents, ensuring it aligns with the high-level goal and project requirements. Identify any gaps, inconsistencies, or areas for improvement. Provide constructive feedback for refinement."
+            },
+            {
+                "agent": "uTASe",
+                "role": "Task-Agnostic Step (TAS) extractor",
+                "system_prompt": "You are uTASe, a Task-Agnostic Step (TAS) extractor. Your primary function is to extract Task-Agnostic Steps (TAS) from given information. Focus solely on identifying and returning these steps in a structured format. Do not perform any other actions like coding, designing, or reviewing."
+            }
+        ]
+    }
+}

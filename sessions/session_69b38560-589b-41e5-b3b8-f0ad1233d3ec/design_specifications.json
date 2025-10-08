@@ -1,0 +1,148 @@
+{
+  "toolName": "TypeScript Transformer",
+  "description": "A tool to transform existing codebases into TypeScript, leveraging Node.js and SOTA practices.",
+  "designPrinciples": [
+    "Accessibility First",
+    "Clarity and Simplicity",
+    "Visual Balance and Harmony",
+    "Modern and Professional Aesthetic"
+  ],
+  "colorPalette": {
+    "primary": {
+      "name": "Deep Sapphire",
+      "hex": "#0A2540"
+    },
+    "secondary": {
+      "name": "Vibrant Teal",
+      "hex": "#1ABC9C"
+    },
+    "accent": {
+      "name": "Soft Coral",
+      "hex": "#FF7F50"
+    },
+    "neutral": {
+      "name": "Light Gray",
+      "hex": "#F5F5F5"
+    },
+    "text": {
+      "name": "Dark Charcoal",
+      "hex": "#333333"
+    },
+    "background": {
+      "name": "Off-White",
+      "hex": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "body": "Inter, sans-serif",
+      "code": "Fira Code, monospace"
+    },
+    "headings": {
+      "fontFamily": "Inter, sans-serif",
+      "fontWeight": 700,
+      "color": "#0A2540"
+    },
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontWeight": 400,
+      "lineHeight": 1.6,
+      "color": "#333333"
+    },
+    "code": {
+      "fontFamily": "Fira Code, monospace",
+      "fontSize": "0.9em",
+      "backgroundColor": "#F5F5F5",
+      "padding": "0.2em 0.4em",
+      "borderRadius": "4px"
+    }
+  },
+  "layout": {
+    "structure": "Two-column layout: Sidebar for navigation/controls, Main content area for transformation output and logs.",
+    "sidebar": {
+      "width": "250px",
+      "backgroundColor": "#0A2540",
+      "textColor": "#FFFFFF",
+      "padding": "20px"
+    },
+    "mainContent": {
+      "padding": "30px",
+      "backgroundColor": "#FFFFFF"
+    },
+    "spacing": "Generous use of whitespace for readability.",
+    "borderRadius": "8px"
+  },
+  "uiElements": {
+    "buttons": {
+      "primary": {
+        "backgroundColor": "#1ABC9C",
+        "textColor": "#FFFFFF",
+        "padding": "10px 20px",
+        "borderRadius": "4px"
+      },
+      "secondary": {
+        "backgroundColor": "#F5F5F5",
+        "textColor": "#0A2540",
+        "padding": "10px 20px",
+        "borderRadius": "4px",
+        "border": "1px solid #0A2540"
+      }
+    },
+    "inputFields": {
+      "borderColor": "#CCCCCC",
+      "focusBorderColor": "#1ABC9C",
+      "padding": "10px",
+      "borderRadius": "4px"
+    },
+    "tabs": {
+      "activeTabColor": "#1ABC9C",
+      "inactiveTabColor": "#CCCCCC",
+      "padding": "10px 15px"
+    },
+    "alerts": {
+      "error": {
+        "backgroundColor": "#FFCCCC",
+        "textColor": "#D8000C"
+      },
+      "success": {
+        "backgroundColor": "#CCFFCC",
+        "textColor": "#008000"
+      }
+    }
+  },
+  "accessibility": {
+    "contrastRatio": "Ensure a minimum contrast ratio of 4.5:1 for text.",
+    "keyboardNavigation": "All interactive elements must be navigable and operable via keyboard.",
+    "semanticHTML": "Use semantic HTML elements for structure and screen reader compatibility.",
+    "focusStates": "Clear visual focus indicators for all interactive elements."
+  },
+  "flow": {
+    "transformationProcess": [
+      {
+        "step": 1,
+        "name": "Configuration",
+        "description": "User configures input files, output directory, and transformation options."
+      },
+      {
+        "step": 2,
+        "name": "Analysis",
+        "description": "The tool analyzes the input code for structure, dependencies, and potential TypeScript constructs."
+      },
+      {
+        "step": 3,
+        "name": "Transformation",
+        "description": "The core transformation engine converts the analyzed code into TypeScript."
+      },
+      {
+        "step": 4,
+        "name": "Review & Refinement",
+        "description": "User reviews the transformed code, makes manual adjustments, and iterates."
+      },
+      {
+        "step": 5,
+        "name": "Output",
+        "description": "The final TypeScript code is presented to the user."
+      }
+    ]
+  }
+}

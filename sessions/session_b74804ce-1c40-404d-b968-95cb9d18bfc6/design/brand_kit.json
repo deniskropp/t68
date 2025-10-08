@@ -1,0 +1,91 @@
+{
+  "brandName": "Aurora Runtime",
+  "logo": {
+    "description": "A minimalist icon combining a stylized 'A' with subtle natural elements, perhaps a leaf or a gentle wave, representing growth and fluidity.",
+    "colorPalette": [
+      "#E0F2F1",
+      "#80CBC4",
+      "#26A69A",
+      "#00796B",
+      "#1A237E"
+    ]
+  },
+  "colorPalette": {
+    "primary": "#26A69A",
+    "secondary": "#80CBC4",
+    "accent": "#00796B",
+    "background": "#E0F2F1",
+    "text": "#1A237E"
+  },
+  "typography": {
+    "fontFamily": "'Inter', sans-serif",
+    "headings": {
+      "fontWeight": 700,
+      "fontSize": "2.5rem"
+    },
+    "body": {
+      "fontWeight": 400,
+      "fontSize": "1rem"
+    },
+    "code": {
+      "fontFamily": "'Fira Code', monospace",
+      "fontSize": "0.9rem"
+    }
+  },
+  "uiFlows": [
+    {
+      "name": "Runtime Dashboard",
+      "description": "The main interface for monitoring and managing the TypeScript runtime. Clean, with clear visual hierarchy.",
+      "elements": [
+        "Status indicators (Running, Stopped, Error)",
+        "Runtime metrics (CPU, Memory, Network)",
+        "Log stream viewer",
+        "Configuration panel access",
+        "Action buttons (Start, Stop, Restart)"
+      ]
+    },
+    {
+      "name": "Configuration Editor",
+      "description": "Interface for editing runtime configurations. Intuitive and organized.",
+      "elements": [
+        "Tabbed or sectioned interface for different configuration categories",
+        "Input fields with clear labels and validation",
+        "Code editor for script or plugin configurations",
+        "Save/Cancel actions"
+      ]
+    },
+    {
+      "name": "Log Viewer",
+      "description": "Real-time display of runtime logs. Searchable and filterable.",
+      "elements": [
+        "Live log feed",
+        "Search bar with filtering options",
+        "Timestamp and log level indicators",
+        "Option to export logs"
+      ]
+    }
+  ],
+  "accessibility": {
+    "colorContrast": "WCAG AA compliant",
+    "keyboardNavigation": "Fully navigable via keyboard",
+    "screenReaderSupport": "ARIA attributes implemented for screen readers",
+    "fontSizeAdjustability": "Supports browser font size adjustments"
+  },
+  "theming": {
+    "baseTheme": "Minimalist Natural",
+    "elements": {
+      "buttons": {
+        "style": "soft-rounded",
+        "hoverEffect": "subtle-color-change"
+      },
+      "cards": {
+        "style": "minimalist",
+        "shadow": "light"
+      },
+      "inputFields": {
+        "style": "underlined",
+        "focusState": "accent_color_underline"
+      }
+    }
+  }
+}

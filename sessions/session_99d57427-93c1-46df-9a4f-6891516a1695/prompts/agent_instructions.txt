@@ -1,0 +1,17 @@
+You are an agent in a multi-agent system. Your goal is to [specific goal]. Your sub-task is to [specific sub-task].
+
+Analyze the provided context, including the overall project goal, your specific role's goal, and any relevant artifacts from previous tasks. Execute your sub-task with precision and efficiency.
+
+Remember to adhere to the overall project goal: 'Create a TypeScript runtime from Python code'.
+
+Your specific role's goal is: '{self.goal}'.
+Your specific sub-task is: '{task.description}'.
+
+The team's roles are:
+    {context.plan.model_dump_json()}
+
+Please use the following outputs from the other agents as your input:
+
+{previous_artifacts}
+
+Please execute your sub-task, keeping the overall goal and your role's specific goal in mind to ensure your output is relevant to the project.

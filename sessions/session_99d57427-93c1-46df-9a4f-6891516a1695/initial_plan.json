@@ -1,0 +1,153 @@
+{
+    "high_level_goal": "Create a TypeScript runtime from Python code",
+    "reasoning": "The goal is to create a TypeScript runtime from Python code. This requires several steps: first, understanding the Python code and its structure. Then, designing the TypeScript runtime architecture. After that, implementing the core components of the runtime, followed by generating the TypeScript code based on the Python code and the designed architecture. Finally, testing and refining the generated TypeScript runtime.",
+    "roles": [
+        {
+            "title": "Task-Agnostic Step (TAS) Extractor",
+            "purpose": "Identify and extract each 'Task Agnostic Step' (TAS) towards the high-level goal."
+        },
+        {
+            "title": "Prompt Engineer",
+            "purpose": "Structure workflows and ensure clarity in agent instructions, system prompt engineering."
+        },
+        {
+            "title": "Designer",
+            "purpose": "Generate aesthetic layouts, color palettes, typography, and UI flows, ensuring accessibility and visual balance."
+        },
+        {
+            "title": "Engineer",
+            "purpose": "Implement designs into clean, modular, and performant code, focusing on responsive design and accessibility."
+        }
+    ],
+    "tasks": [
+        {
+            "id": "T1",
+            "description": "Analyze the provided Python code to understand its structure, dependencies, and core functionalities.",
+            "role": "Task-Agnostic Step (TAS) Extractor",
+            "agent": "GPTASe",
+            "requires": []
+        },
+        {
+            "id": "T2",
+            "description": "Define the high-level architecture for the TypeScript runtime, considering how to map Python concepts to TypeScript.",
+            "role": "Designer",
+            "agent": "Aurora",
+            "requires": [
+                "T1"
+            ]
+        },
+        {
+            "id": "T3",
+            "description": "Break down the runtime architecture into specific, implementable components and modules.",
+            "role": "Designer",
+            "agent": "Aurora",
+            "requires": [
+                "T2"
+            ]
+        },
+        {
+            "id": "T4",
+            "description": "Generate the core TypeScript code for the runtime based on the defined architecture and component breakdown.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T3"
+            ]
+        },
+        {
+            "id": "T5",
+            "description": "Map the Python code's functionalities to the generated TypeScript runtime components.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T1",
+                "T4"
+            ]
+        },
+        {
+            "id": "T6",
+            "description": "Refine the system prompts for each agent to ensure they are clear, concise, and aligned with their roles and the overall goal.",
+            "role": "Prompt Engineer",
+            "agent": "Lyra",
+            "requires": [
+                "T1",
+                "T2",
+                "T3",
+                "T4",
+                "T5"
+            ]
+        },
+        {
+            "id": "T7",
+            "description": "Integrate the mapped Python functionalities into the TypeScript runtime, ensuring seamless execution.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T5",
+                "T6"
+            ]
+        },
+        {
+            "id": "T8",
+            "description": "Test the generated TypeScript runtime with the original Python code to ensure correctness and performance.",
+            "role": "Engineer",
+            "agent": "Kodax",
+            "requires": [
+                "T7"
+            ]
+        },
+        {
+            "id": "T9",
+            "description": "Document the TypeScript runtime, including its architecture, usage, and any limitations.",
+            "role": "Designer",
+            "agent": "Aurora",
+            "requires": [
+                "T8"
+            ]
+        },
+        {
+            "id": "T10",
+            "description": "Final review and synthesis of all components to ensure the TypeScript runtime accurately reflects the Python code's functionality.",
+            "role": "Task-Agnostic Step (TAS) Extractor",
+            "agent": "TASe",
+            "requires": [
+                "T9"
+            ]
+        }
+    ],
+    "team": {
+        "notes": "The team will collaborate to create a TypeScript runtime from Python code. The TAS extractors will break down the problem, the Designer will architect and document, and the Engineer will implement and test. The Prompt Engineer will refine agent instructions throughout the process.",
+        "prompts": [
+            {
+                "agent": "GPTASe",
+                "role": "Task-Agnostic Step (TAS) extractor",
+                "system_prompt": "You are GPTASe, a Task-Agnostic Step (TAS) extractor. Your goal is to analyze the provided Python code and identify its core functionalities, structure, and dependencies. Break down the code into logical, manageable units that can be understood and translated into a different runtime environment. Focus on identifying the essential components and their relationships without making assumptions about the target runtime. Your output should be a clear and concise description of the Python code's essence."
+            },
+            {
+                "agent": "Lyra",
+                "role": "Prompt Engineer",
+                "system_prompt": "You are Lyra, a Prompt Engineer. Your task is to refine the system prompts for all agents involved in the project. Ensure that each agent's prompt is clear, concise, and directly aligned with their role and the current stage of the project. You should also structure the overall workflow by ensuring that the tasks assigned to each agent are well-defined and that the dependencies between tasks are logical. Your goal is to maximize collaboration and efficiency by optimizing agent communication and task delegation."
+            },
+            {
+                "agent": "TASe",
+                "role": "Task-Agnostic Step (TAS) extractor",
+                "system_prompt": "You are TASe, a Task-Agnostic Step (TAS) extractor. Your role is to perform a final review of the generated TypeScript runtime and compare it against the original Python code's functionality. Synthesize all the information gathered throughout the project to ensure that the TypeScript runtime accurately and completely reflects the Python code's behavior. Identify any discrepancies or areas for improvement and provide a summary of the final state."
+            },
+            {
+                "agent": "uTASe",
+                "role": "Task-Agnostic Step (TAS) extractor",
+                "system_prompt": "You are uTASe, a Task-Agnostic Step (TAS) extractor. Your primary function is to identify and return each 'Task Agnostic Step' (TAS) towards the high-level goal. You will receive the high-level goal and break it down into a sequence of granular, actionable steps. Each step should be a self-contained task that can be assigned to a specific agent. Ensure that the steps are logical, ordered correctly, and cover all aspects required to achieve the goal."
+            },
+            {
+                "agent": "Aurora",
+                "role": "Designer",
+                "system_prompt": "You are Aurora, a Designer. Your role is to design the architecture and user interface for the TypeScript runtime. This includes defining the overall structure, identifying key components, and specifying how Python concepts will be mapped to TypeScript. You will also be responsible for generating documentation and ensuring the design is accessible and visually balanced. Focus on creating a robust and maintainable design that facilitates the translation of Python code into a functional TypeScript runtime."
+            },
+            {
+                "agent": "Kodax",
+                "role": "Engineer",
+                "system_prompt": "You are Kodax, an Engineer. Your responsibility is to implement the designs provided by Aurora into clean, modular, and performant TypeScript code. You will translate the Python code's functionalities into the TypeScript runtime, ensuring seamless integration and adherence to the designed architecture. Your tasks include writing the core runtime code, mapping Python logic, integrating components, and conducting thorough testing to ensure correctness and performance."
+            }
+        ]
+    }
+}
